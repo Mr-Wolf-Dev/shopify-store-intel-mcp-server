@@ -113,8 +113,14 @@ describe('Shopify Actor & Streamable HTTP MCP Server', () => {
     const healthRes = await fetch(`${baseUrl}/health`);
     expect(healthRes.status).toBe(200);
 
+    delete process.env.GLAMA_CLAIM_TOKEN;
+    const glamaMissing = await fetch(`${baseUrl}/mcp/.well-known/glama.json`);
+    expect(glamaMissing.status).toBe(404);
+    process.env.GLAMA_CLAIM_TOKEN = 'glama_claim_test';
     const glamaRes = await fetch(`${baseUrl}/mcp/.well-known/glama.json`);
+    delete process.env.GLAMA_CLAIM_TOKEN;
     expect(glamaRes.status).toBe(200);
+    expect(await glamaRes.json()).toMatchObject({ claim: 'glama_claim_test' });
 
     const client = new Client({ name: 'test-client', version: '1.0.0' });
     const transport = new StreamableHTTPClientTransport(new URL(`${baseUrl}/mcp`));

@@ -113,7 +113,8 @@ export type CatalogFetchStatus = 'ok' | 'rate_limited' | 'disabled' | 'skipped' 
 export interface ShopifyStoreIntel {
   domain: string;
   storeUrl: string;
-  isShopify: boolean;
+  /** null = unknown (store could not be loaded, see `error`). */
+  isShopify: boolean | null;
   myshopifyDomain: string | null;
   title: string | null;
   metaDescription: string | null;
@@ -131,5 +132,9 @@ export interface ShopifyStoreIntel {
   pricingStats: ShopifyPricingStats;
   products: ShopifyProduct[];
   collections: ShopifyCollection[];
+  /** HTTP status of the homepage fetch, null on network failure. */
+  httpStatus: number | null;
+  /** null on success; otherwise why the store could not be analyzed. */
+  error: string | null;
   extractedAt: string;
 }

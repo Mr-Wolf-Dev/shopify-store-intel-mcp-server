@@ -7,11 +7,19 @@
     "url": "https://github.com/Mr-Wolf-Dev/shopify-store-intel-mcp-server",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mr-wolf-1--shopify-store-intel-mcp-server.apify.actor/mcp"
+      "url": "https://mr-wolf-1--shopify-store-intel-mcp-server.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Required: 'Bearer <your Apify API token>' (Apify Standby rejects requests without it). Create one at https://console.apify.com/settings/integrations. Runs and Pay-Per-Event charges use your Apify account.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

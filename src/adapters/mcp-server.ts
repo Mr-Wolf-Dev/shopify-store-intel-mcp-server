@@ -42,7 +42,9 @@ export function createConfiguredMcpServer(deps: McpServerDependencies): McpServe
         maxProductsPerStore: maxProducts ?? 50,
         includeCollections: includeCollections ?? true,
       });
-      await deps.billing.charge('mcp-query', 1);
+      if (intel.error === null) {
+        await deps.billing.charge('mcp-query', 1);
+      }
 
       return {
         content: [
@@ -129,6 +131,8 @@ export function createConfiguredMcpServer(deps: McpServerDependencies): McpServe
         comparisons.push({
           domain: intel.domain,
           isShopify: intel.isShopify,
+          httpStatus: intel.httpStatus,
+          error: intel.error,
           themeName: intel.themeName,
           currency: intel.currency,
           appCount: intel.apps.length,
@@ -138,7 +142,9 @@ export function createConfiguredMcpServer(deps: McpServerDependencies): McpServe
           pricingStats: intel.pricingStats,
         });
       }
-      await deps.billing.charge('mcp-query', 1);
+      if (comparisons.some((c) => c.error === null)) {
+        await deps.billing.charge('mcp-query', 1);
+      }
 
       return {
         content: [

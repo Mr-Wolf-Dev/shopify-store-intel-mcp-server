@@ -2,24 +2,28 @@
   "title": "Shopify Store Intelligence Input",
   "type": "object",
   "schemaVersion": 1,
+  "description": "Analyze one or more Shopify stores: theme, 28 detectable apps and pixels, payment methods, contacts and the /products.json catalog. Each store loaded successfully is one store-analyzed event; each product written to the dataset is one product-extracted event. No API key or proxy needed.",
   "properties": {
     "domains": {
       "title": "Shopify Store Domains",
       "type": "array",
-      "description": "List of Shopify store domains or URLs to analyze (e.g. [\"allbirds.com\", \"gymshark.com\"]).",
+      "description": "Shopify store domains or URLs to analyze, one per line (e.g. allbirds.com, https://www.gymshark.com/). Protocol, path and duplicates are removed.",
       "editor": "stringList",
-      "prefill": ["allbirds.com"]
+      "prefill": ["allbirds.com"],
+      "default": ["allbirds.com"],
+      "sectionCaption": "Stores"
     },
     "includeProducts": {
       "title": "Include Product Catalog",
       "type": "boolean",
-      "description": "Fetch /products.json and compute pricing stats.",
-      "default": true
+      "description": "Fetch /products.json and compute pricing stats (min/max/avg price, on-sale and in-stock counts, top vendors and product types). Turn off for a cheaper tech-stack-only run.",
+      "default": true,
+      "sectionCaption": "Catalog options"
     },
     "maxProductsPerStore": {
       "title": "Max Products Per Store",
       "type": "integer",
-      "description": "Maximum number of products to extract per store (1-250).",
+      "description": "Maximum products read per store (1-250). /products.json is read in one request, so 250 is the upper bound.",
       "default": 50,
       "minimum": 1,
       "maximum": 250
@@ -27,7 +31,7 @@
     "includeCollections": {
       "title": "Include Collections",
       "type": "boolean",
-      "description": "Fetch /collections.json metadata.",
+      "description": "Fetch /collections.json metadata (first 50 collections).",
       "default": true
     }
   }
